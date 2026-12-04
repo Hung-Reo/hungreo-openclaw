@@ -1,7 +1,7 @@
 # OpenClaw — Hungreo Fork
 
 > **Agent instruction (PRIORITY):** Before any SSH / runtime / VPS / upgrade task, ALWAYS read `LOCAL_CONTEXT.md` first. It contains current VPS state, versions, and runbook.  
-> For upstream coding guidelines (contributing to openclaw itself), read `AGENTS.md`.
+> For upstream coding guidelines (contributing to openclaw itself), read `docs/UPSTREAM_AGENTS.md`.
 
 This is Hưng's personal fork of [openclaw/openclaw](https://github.com/openclaw/openclaw).
 
@@ -13,7 +13,7 @@ This is Hưng's personal fork of [openclaw/openclaw](https://github.com/openclaw
 | `kb/openclaw-upgrade-runbook.md` | **SOP upgrade đầy đủ** — step-by-step, mọi agent đều follow được      |
 | `kb/hungreo-xfeed-runbook.md`    | **SOP `hungreo-xfeed`** — auto X→Telegram service (deploy 2026-05-02) |
 | `kb/lessons-learned.md`          | **Shared lessons** — incidents, root causes, fixes. ADD sau mỗi issue |
-| `AGENTS.md`                      | Upstream openclaw coding guidelines (không phải VPS context)          |
+| `docs/UPSTREAM_AGENTS.md`        | Upstream openclaw coding guidelines (không phải VPS context)          |
 | `HUNGREO-GOVERNOR-NOTES.md`      | Product/strategic notes                                               |
 | `USER.md`                        | Owner profile                                                         |
 
@@ -22,7 +22,7 @@ This is Hưng's personal fork of [openclaw/openclaw](https://github.com/openclaw
 - **Host:** `hung@<VPS_IP>` | SSH key: `~/.ssh/hostinger_kvm2`
 - **SSH command:** `ssh -o ConnectTimeout=10 -i ~/.ssh/hostinger_kvm2 hung@<VPS_IP>`
 - **2 bots chính:** `openclaw-gateway-hungreo` + `openclaw-gateway-suckhoe` (systemd --user)
-- **Bot thứ 3:** `openclaw-gateway-nemotron` → **KHÔNG TOUCH** trừ khi Hưng yêu cầu rõ ràng
+- **Bot thứ 3 (Nemo):** Đã xoá 25/11/2026 (archive tại `~/backups/nemo-archive-20261125.tar.gz`). Các hệ VPS đang chạy: `hungreo`, `suckhoe`, `hermes-gateway`, `claude-collab` (user `claudebot`).
 - **Aux service:** `hungreo-xfeed.timer` (auto X→Telegram feed, 07:00+19:00 VNT) — runbook: `kb/hungreo-xfeed-runbook.md`
 - **Check nhanh:** `systemctl --user is-active openclaw-gateway-hungreo.service openclaw-gateway-suckhoe.service hungreo-xfeed.timer`
 - **Log hungreo:** `journalctl --user -u openclaw-gateway-hungreo.service -n 30 --no-pager`
