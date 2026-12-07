@@ -1,0 +1,40 @@
+Doctor: Configured plugin repair
+│  Failed to install missing configured plugin "codex" from                                       │
+Doctor: Plugin registry
+◇  Plugin registry ───────────────────────────────────────────────────────────�
+│  Retired stale managed npm plugin generation(s); they will be pruned                                                                                         │
+│  after the gateway restarts:                                                                                                                                 │
+│    ~/.openclaw-hungreo/npm/projects/openclaw-brave-plugin-11fe9e3aa3__openclaw-generation__g-bc470b10284c478b/node_modules/@openclaw/brave-plugin            │
+│    ~/.openclaw-hungreo/npm/projects/openclaw-parallel-plugin-609efe5372__openclaw-generation__g-4e49e15689dbb636/node_modules/@openclaw/parallel-plugin      │
+◇  Plugin registry ───────────────────────────────────────────╮
+│  Plugin registry refreshed: 43/89 enabled plugins indexed.  │
+Doctor: Legacy plugin captures
+│  `retry-google-sheets-install`, `Watchdog — auto-restart stuck gateways  │
+│  /home/hung/.openclaw-hungreo/state/openclaw.sqlite.pre-startup-migration-d80f9ede-13da-811a-8722-eccb46ed2407.bak  │
+│  Automation Watchdog — auto-restart stuck gateways (5min)                                                           │
+│  /home/hung/.openclaw-hungreo/state/openclaw.sqlite.pre-startup-migration-362c7de8-396b-8f7f-8e80-5c6a7c54bf5c.bak  │
+│  Check result: Update the Codex plugin to check its local agents'       │
+[plugins] Plugin "codex" data/settings upgrade is unfinished: The migration owner is unavailable. Install or enable plugin "codex" to migrate its retained data and settings. For a retired plugin, ask 
+(node:10) [DEP_PLUGIN_SDK] DeprecationWarning: Plugin SDK: createOpenClawCodingTools is deprecated; use await createOpenClawCodingToolsAsync() instead. The legacy contract remains supported during its
+Doctor: Skill Workshop tool policy
+Doctor: Skills
+[skills] ~/.openclaw-hungreo/workspace/skills shadows 39 skills from ~/openclaw-upgrade-20261206-123/runtime/node_modules/openclaw/skills (1password, apple-notes, apple-reminders, +36 more)
+◇  Skills ──────────────────────────────────────────────────────────────�
+│  13 allowed skills are not usable in this environment (missing          │
+│  Missing local binaries may exist on paired nodes; these skills remain  │
+│  Inspect details: openclaw --profile hungreo skills check --agent <id>  │
+│  or openclaw --profile hungreo skills info <name> --agent <id>          │
+Doctor: Heartbeat cadence migration
+│  ~/.openclaw-hungreo/workspace/HEARTBEAT.md was retained for review  │
+│  Converted legacy heartbeat cadence to ordinary editable automations;  │
+Doctor: Heartbeat scratch migration
+│  ~/.openclaw-hungreo/workspace/HEARTBEAT.md was retained for review  │
+│  Converted legacy heartbeat cadence to ordinary editable automations;  │
+Doctor: TOOLS.md migration
+Doctor: Heartbeat task cron migration
+- tools.allow does not include "skill_workshop".
+  Next step: Add "skill_workshop" to tools.allow.
+  Docs: https://docs.openclaw.ai/tools/skill-workshop
+- tools.allow does not include "skill_workshop".
+  Next step: Add "skill_workshop" to tools.allow.
+  Docs: https://docs.openclaw.ai/tools/skill-workshop

@@ -1,0 +1,57 @@
+14:46:38 COPY 6.1G
+snapdb ok=18
+leases_removed [1, 1]
+must_keep jobs=50 enabled=24 disabled_skills=42
+-- schema before
+  /state/openclaw.sqlite user_version=36 tables=105 migration_runs=('node-desktop-stream-pairing-defaults-v1', 1790302116153, 1790302116153, 'completed', '{"retiredDesktopApprovals":0}') migration_sources=('deferred-plugin-session-import:c0d17a04b0c94cc76fdfae73ee3dba09420904b59bab06a8efa2c340b9f6e888', 'deferred-plugin-session-import', '/home/hung/
+  /agents/main/agent/openclaw-agent.sqlite user_version=38 tables=76 schema_meta=('historical-transcript-directives-v1', 'agent', 1, 'main', '{"phase":"complete"}', 1790301858637, 1790301858647)
+  /lcm.db user_version=0 tables=46 lcm_migration_state=('repairContextItemOrdinals', 1, '2026-12-06 07:38:06')
+copy peer relink: npm/projects/martian-engineering-lossless-claw-fde018f0ba__openclaw-generation__g-da9b98142124776f/node_modules/openclaw
+copy peer relink: npm/projects/openclaw-brave-plugin-11fe9e3aa3__openclaw-generation__g-bc470b10284c478b/node_modules/openclaw
+copy peer relink: npm/projects/openclaw-codex-8902d781d4__openclaw-generation__g-3a9d810c5aa9a0f7/node_modules/openclaw
+copy peer relink: npm/projects/openclaw-deepseek-provider-2481ed984b__openclaw-generation__g-63e970ef311e72f2/node_modules/openclaw
+copy peer relink: npm/projects/openclaw-parallel-plugin-609efe5372__openclaw-generation__g-4e49e15689dbb636/node_modules/openclaw
+copy peer relink: npm/projects/openclaw-typesafe-6e958b2ab7__openclaw-generation__g-769ff83171112920/node_modules/openclaw
+14:49:06 VERSION
+OpenClaw 2026.12.3 (c690870)
+14:49:08 DOCTOR
+└  Doctor complete.
+
+DOCTOR_RC=0 elapsed=242s
+-- installedIndex after doctor:
+  brave 2026.12.3
+  codex 2026.11.7
+  deepseek 2026.12.3
+  lossless-claw 1.3.0
+  parallel 2026.12.3
+  perplexity 2026.11.7
+  telegram-reply-footer path
+  typesafe 2026.12.3
+14:53:10 PLUGINS_DRYRUN
+  codex: Would update codex: 2026.11.7 -> 2026.12.3. RC=0
+  brave-plugin: brave is up to date (2026.12.3). RC=0
+  deepseek-provider: deepseek is up to date (2026.12.3). RC=0
+  parallel-plugin: parallel is up to date (2026.12.3). RC=0
+  typesafe: typesafe is up to date (2026.12.3). RC=0
+  perplexity-plugin: Would update perplexity: 2026.11.7 -> 2026.12.3. RC=0
+  update codex: RC=1 Failed to update codex: npm install failed: npm error code ENOTCACHED\nnpm error request to https://registry.npmjs.org/@openai%2fcodex failed: cache m
+  update perplexity-plugin: RC=0 Updated perplexity: 2026.11.7 -> 2026.12.3.
+  peer martian-engineering-lossless-claw-fde018f0ba__openclaw-generation__g-da9b98142124776f/node_modules/openclaw -> /home/hung/openclaw-upgrade-20261206-123/runtime/node_modules/openclaw
+  peer openclaw-brave-plugin-11fe9e3aa3__openclaw-generation__g-bc470b10284c478b/node_modules/openclaw -> /home/hung/openclaw-upgrade-20261206-123/runtime/node_modules/openclaw
+  peer openclaw-brave-plugin-11fe9e3aa3__openclaw-generation__openclaw-brave-plugin-2026.6.11-openclaw-brave-plu-f5bcc31fbe/node_modules/openclaw -> /home/hung/openclaw-upgrade-20261111-936/runtime/node_modules/openclaw
+  peer openclaw-codex-8902d781d4__openclaw-generation__g-3a9d810c5aa9a0f7/node_modules/openclaw -> /home/hung/openclaw-upgrade-20261206-123/runtime/node_modules/openclaw
+  peer openclaw-deepseek-provider-2481ed984b__openclaw-generation__g-63e970ef311e72f2/node_modules/openclaw -> /home/hung/openclaw-upgrade-20261206-123/runtime/node_modules/openclaw
+  peer openclaw-parallel-plugin-609efe5372__openclaw-generation__g-4e49e15689dbb636/node_modules/openclaw -> /home/hung/openclaw-upgrade-20261206-123/runtime/node_modules/openclaw
+  peer openclaw-typesafe-6e958b2ab7__openclaw-generation__g-769ff83171112920/node_modules/openclaw -> /home/hung/openclaw-upgrade-20261206-123/runtime/node_modules/openclaw
+14:54:26 VALIDATE
+RC=0
+14:54:30 BOOT
+BOOT_compat ready=0 after=3s alive=0
+PLUGINS_LIST_RC=0
+GW_STOPPED
+  boot with binding-compat failed, retry plain
+BOOT_plain ready=1 after=76s alive=1
+PLUGINS_LIST_RC=0
+GW_STOPPED
+-- gateway-compat.log
+DRYRUN_FAILED line 94

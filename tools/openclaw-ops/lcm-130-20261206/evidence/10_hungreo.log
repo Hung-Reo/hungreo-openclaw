@@ -1,0 +1,50 @@
+== [0] điều kiện hungreo (2026-12-06 14:34:53) core=2026.11.7 offline_only=1
+  index: @martian-engineering/lossless-claw@1.2.0
+  jobs enabled=24 due_in_20m=0 []
+  next job: openclaw-stable-dm-watch @ 2026-12-06 15:04
+  config=7cb415353b71 db=1.2G disk_free=23G runtime=/home/hung/openclaw-upgrade-hungreo-20261123-117/runtime/node_modules/openclaw
+== [1] tắt healthcheck timer + stop hungreo
+  hungreo stopped 14:36:13 (healthcheck timer trước đó: active)
+== [1b] dry-run offline (core 2026.11.7)
+  dry-run: Would update lossless-claw: 1.2.0 -> 1.3.0. 
+== [2] backup -> /home/hung/backups/lcm-130-hungreo-20261206-143453 (không chép -shm)
+  lcm + state quick_check: ok
+1.2G	/home/hung/backups/lcm-130-hungreo-20261206-143453
+== [3] plugins update @martian-engineering/lossless-claw@1.3.0
+Installing @martian-engineering/lossless-claw@1.3.0 into /home/hung/.openclaw-hungreo/npm/projects/.openclaw-install-stage-NxsX0x…
+Linked peerDependency "openclaw" -> /home/hung/openclaw-upgrade-hungreo-20261123-117/runtime/node_modules/openclaw
+Plugin runtime compatibility: [host-patch] @martian-engineering/lossless-claw@1.3.0 dist/index.js:187:925 (globalThis.*): Changes process-wide behavior; use api.logger, local wrappers, or documented provider and diagnostic hooks. Compiled-host support depends on the host's retained writers.
+Plugin runtime compatibility: [host-patch] @martian-engineering/lossless-claw@1.3.0 dist/index.js:2131:8184 (globalThis.*): Changes process-wide behavior; use api.logger, local wrappers, or documented provider and diagnostic hooks. Compiled-host support depends on the host's retained writers.
+Plugin runtime compatibility: [host-patch] @martian-engineering/lossless-claw@1.3.0 dist/index.js:2492:164 (globalThis.*): Changes process-wide behavior; use api.logger, local wrappers, or documented provider and diagnostic hooks. Compiled-host support depends on the host's retained writers.
+Plugin runtime compatibility: [runtime-code-generation] @martian-engineering/lossless-claw@1.3.0 dist/index.js:2492:188549 (Function): Generates code at runtime; prefer emitted JavaScript or a parser. Compiled hosts may interpret or disallow generated code.
+Plugin runtime compatibility: [runtime-code-generation] @sinclair/typebox@0.34.48 build/cjs/compiler/compiler.js:648:34 (Function): Generates code at runtime; prefer emitted JavaScript or a parser. Compiled hosts may interpret or disallow generated code.
+Plugin runtime compatibility: [runtime-code-generation] @sinclair/typebox@0.34.48 build/esm/compiler/compiler.mjs:641:34 (Function): Generates code at runtime; prefer emitted JavaScript or a parser. Compiled hosts may interpret or disallow generated code.
+Updated lossless-claw: 1.2.0 -> 1.3.0.
+Updates saved; they will load on the next Gateway start.
+  index: @martian-engineering/lossless-claw@1.3.0
+  plugin khác: không đổi
+  relink peer openclaw -> /home/hung/openclaw-upgrade-hungreo-20261123-117/runtime/node_modules/openclaw
+  config hash: 7cb415353b71 -> 7cb415353b71
+  config changed keys: 0
+== [4] start hungreo
+  ready sau ~80s
+  readyz: 200  downtime≈155s
+http server listening (9 plugins: codex, edu-review, hungreo-finance, lossless-claw, memory-core, openai, parallel, telegram, typesafe; 40.4s
+  log lossless/lcm lỗi/cảnh báo:
+Dec 06 14:38:06 srv1367812 node[3345192]: 2026-12-06T14:38:06.901+07:00 [gateway] startup trace: plugins.gateway-load.plugin.lossless-claw configValidationMs=0.6 artifactPreparationMs=0.4 loadMs=1144.4 modulePreparationM
+  fallback/openrouter/api-key lines: 0
+  lcm quick_check: ok
+  convs=2275 msgs=73211 summaries=2068 pending=418
+  summaries created -24 hours: 0
+  summaries created -1 hours: 0
+  summaries by model 24h: []
+  tables: 46
+  indexes: ['context_items_conv_idx', 'context_items_message_idx', 'context_items_summary_idx', 'messages_conv_created_idx', 'messages_conv_entry_unique_idx', 'messages_conv_identity_hash_idx', 'messages_conv_seq_idx', 'messages_created_idx', 'messages_missing_identity_hash_idx', 'messages_stable_event_key_unique', 'pending_summary_nodes_batch_status_idx', 'pending_summary_nodes_canonical_summary_idx', 'pending_summary_nodes_conv_status_idx']
+  index trước: ['context_items_conv_idx', 'messages_conv_entry_unique_idx', 'messages_conv_identity_hash_idx', 'messages_conv_seq_idx', 'messages_stable_event_key_unique', 'pending_summary_nodes_batch_status_idx', 'pending_summary_nodes_conv_status_idx']
+  index 1.3.0: ĐÃ đổi
+  healthcheck.timer: active
+  hungreo active pid=3345192 start=2026-12-06 14:37:16
+BACKUP=/home/hung/backups/lcm-130-hungreo-20261206-143453
+OK 10 hungreo
+
+[exited with code 0]

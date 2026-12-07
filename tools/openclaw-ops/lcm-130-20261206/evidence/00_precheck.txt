@@ -1,0 +1,61 @@
+== now 2026-12-06 14:14:52
+Mem:            7940        4767         293           0        3178        3173
+Swap:           4095        2105        1990
+/dev/sda1        96G   72G   24G  76% /
+
+################ suckhoe (:18795)
+gateway=active pid=2777746 since=Mon 2026-11-30 10:18:37 +07 NRestarts=0 readyz=200
+core(runtime)=2026.9.36 env_ver=2026.9.36 offline_only=0
+runtime=/home/hung/openclaw-upgrade-20261111-936/runtime/node_modules/openclaw
+-- config LCM / model (chỉ đọc)
+{"slot":"lossless-claw","lcm":{"dbPath":"/home/hung/.openclaw-suckhoe/lcm.db","contextThreshold":0.75,"freshTailCount":32},"primary":"openai/gpt-6.1-sol","fb":["openrouter/meta/muse-spark-1.3-contributor"]}
+-- index: @martian-engineering/lossless-claw@1.2.0  package=1.2.0
+   peer openclaw -> /home/hung/openclaw-upgrade-20261111-936/runtime/node_modules/openclaw (2026.9.36)
+-- other plugins: {"brave": ["@openclaw/brave-plugin@2026.9.36", "2026.9.36", "/home/hung/.openclaw-suckhoe/npm/projects/openclaw-brave-plugin-11fe9e3aa3__openclaw-generation__g-6c66b7fa92c1f1ce/node_modules/@openclaw/brave-plugin", "sha512-HARgOmA/poRI1QIXOjrSfN2eU78UuMq17zl97WspvbVTijHe3boxteE9i6eo0Tk7eVkjBr9gHhk3nM5LvZRgJQ=="], "codex": ["@openclaw/codex@2026.9.36", "2026.9.36", "/home/hung/.openclaw-suckhoe/npm
+-- lcm.db 102M (+wal 4.0M)
+  lcm quick_check: ok
+  convs=809 msgs=12140 summaries=90 pending=10
+  summaries created -24 hours: 0
+  summaries created -1 hours: 0
+  summaries by model 24h: []
+  tables: 44
+  indexes: ['context_items_conv_idx', 'messages_conv_entry_unique_idx', 'messages_conv_identity_hash_idx', 'messages_conv_seq_idx', 'messages_stable_event_key_unique', 'pending_summary_nodes_batch_status_idx', 'pending_summary_nodes_conv_status_idx']
+-- cron
+  jobs enabled=12 due_in_30m=0 []
+  next job: heartbeat-main @ 2026-12-06 14:50
+-- model-fetch theo giờ (12h qua)
+  codex quota @ 2026-12-05T23:29:45.704Z: primary=11.0% secondary=41.0%
+-- fallback/openrouter/api-key 24h: 0
+-- DRY-RUN plugins update @martian-engineering/lossless-claw@1.3.0
+  Would update lossless-claw: 1.2.0 -> 1.3.0.
+  config_hash 786032d2c63d -> 786032d2c63d ; other_plugins d5c800c8d68c -> d5c800c8d68c ; package now 1.2.0
+  DRYRUN_PASS
+
+################ hungreo (:18789)
+gateway=active pid=2335477 since=Tue 2026-11-24 18:36:40 +07 NRestarts=0 readyz=200
+core(runtime)=2026.11.7 env_ver=2026.11.7 offline_only=1
+runtime=/home/hung/openclaw-upgrade-hungreo-20261123-117/runtime/node_modules/openclaw
+-- config LCM / model (chỉ đọc)
+{"slot":"lossless-claw","lcm":{"dbPath":"/home/hung/.openclaw-hungreo/lcm.db","contextThreshold":0.75,"freshTailCount":32},"primary":"openai/gpt-6.1-sol","fb":["openrouter/meta/muse-spark-1.3-contributor"]}
+-- index: @martian-engineering/lossless-claw@1.2.0  package=1.2.0
+   peer openclaw -> /home/hung/openclaw-upgrade-hungreo-20261123-117/runtime/node_modules/openclaw (2026.11.7)
+-- other plugins: {"brave": ["@openclaw/brave-plugin", "2026.11.7", "/home/hung/.openclaw-hungreo/npm/projects/openclaw-brave-plugin-11fe9e3aa3__openclaw-generation__g-bc470b10284c478b/node_modules/@openclaw/brave-plugin", "sha512-jwYIKCUzULTk8sKfQ+ef8V5muAfpnqsCb28BSdpunyi5tTZAbpLGXXSTTfZ6B7UQbtTIcVCtK13ce7IhoWBamg=="], "codex": ["@openclaw/codex@2026.11.7", "2026.11.7", "/home/hung/.openclaw-hungreo/npm/projects/
+-- lcm.db 1.2G (+wal 8.8M)
+  lcm quick_check: ok
+  convs=2274 msgs=73174 summaries=2068 pending=418
+  summaries created -24 hours: 0
+  summaries created -1 hours: 0
+  summaries by model 24h: []
+  tables: 44
+  indexes: ['context_items_conv_idx', 'messages_conv_entry_unique_idx', 'messages_conv_identity_hash_idx', 'messages_conv_seq_idx', 'messages_stable_event_key_unique', 'pending_summary_nodes_batch_status_idx', 'pending_summary_nodes_conv_status_idx']
+-- cron
+  jobs enabled=24 due_in_30m=1 [('heartbeat-main', '14:33')]
+  next job: heartbeat-main @ 2026-12-06 14:33
+-- model-fetch theo giờ (12h qua)
+  codex quota @ 2026-12-06T05:34:14.600Z: primary=0.0% secondary=42.0%
+-- fallback/openrouter/api-key 24h: 0
+-- DRY-RUN: bỏ qua (core 2026.11.7 offline-only) — 10_upgrade.sh chạy dry-run sau khi stop
+
+== backup lcm-130 hiện có
+  (chưa có)
+OK 00

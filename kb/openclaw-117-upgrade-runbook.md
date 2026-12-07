@@ -85,3 +85,18 @@ Còn mở sau Rùa: watcher hot-reload config báo "watch observation worker sto
 ## 7. Dọn
 
 Chỉ giữ 1 bản 9.36 (backup `$B` của lần thành công) khoảng 1 tuần, cộng tối đa 1 candidate để đối chiếu. Hook guardrail chặn agent `rm -r` đường dẫn có `.openclaw`, nên lệnh xoá đưa cho Hưng tự chạy.
+
+## 8. Khác biệt khi lên 2026.12.3 (Rùa 06–07/12)
+
+Script: `tools/openclaw-ops/hungreo-123-sol62-20261206/ops/cutover-123.sh` (khung giống mục 3). Lesson: `kb/lessons/2026-12-07-rua-123-sol62-lcm13.md`.
+
+- **Dry-run env:** giữ đủ tên biến như live, chỉ làm rỗng giá trị. Gỡ hẳn `OPENROUTER_API_KEY` đã che việc 12.3 nạp sẵn plugin openrouter.
+- **Preload binding-compat:** port lại cho chunk 12.3 (`ops/preload/`), ExecStartPre đổi sang `preload-123.test.mjs`.
+- **Codex offline:** prefetch `@openai/codex` (đúng version peer, 12.3 = 0.172.0) + `codex-linux-x64` vào `npm-cache` trước.
+- **Compare:** `compare.py` chấp nhận đúng `plugins.allow + skill-workshop`. Không còn bước heartbeat/nano-banana của 11.7.
+- **Gate chi phí:** bỏ qua đúng dòng `[gateway] http server listening (N plugins: …; Ns)`, mọi dòng openrouter/api-key/fallback khác vẫn rollback.
+- **Chạy:** launcher `systemd-run --user`: disk ≥ 15 G → chờ `profile-check idle` → `cutover-123.sh apply`. Downtime thật 15–16′.
+- **Session pin trên 12.x:** audit bảng `session_nodes.entry_json` trong `openclaw-agent.sqlite`, không còn `sessions.json`.
+- **Đổi model sau cutover:** `switch-sol62-123.sh` (GO riêng): batch config → restart (watcher hot-reload hỏng) → lượt thật + gate chi phí → tự trả config cũ nếu lỗi.
+- **Disk:** sau cutover chỉ còn ~8,3 G trống. Xoá backup lần thất bại ngay; backup lần thành công giữ 1 tuần (07/12 → 14/12). Dọn 07/12 đưa về 29 G (danh sách giữ/xoá trong lesson, mục Disk).
+- **Caddy `n8n-caddy` không phải của riêng n8n:** nó là cửa vào webhook `bot.hungreo.com` cho Rùa 8787 và Suckhoe 8788. Gỡ n8n chỉ bỏ khối `n8n.hungreo.com`; Caddyfile bind-mount từng file nên sửa tại chỗ giữ inode. Backup, rollback: lesson, mục "Gỡ n8n bước 1".

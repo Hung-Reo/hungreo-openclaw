@@ -1,0 +1,25 @@
+-- compare
+jobs before=50 after=50
+OK    config expected: wizard.lastRunAt
+OK    config expected: wizard.lastRunVersion
+OK    heartbeat jobs after: [('heartbeat-main', True, 'isolated', True)]
+FAIL  config unexpected: plugins.allow
+FAIL  pluginsAllow changed: ["brave", "codex", "deepseek", "hungreo-finance", "lossless-claw", "memory-core", "openai", "telegram", "parallel", "openrouter", "typesafe", "edu-rev -> ["brave", "codex", "deepseek", "hungreo-finance", "lossless-claw", "memory-core", "openai", "telegram", "parallel", "openrouter", "typesafe", "edu-rev
+RESULT FAIL (2)
+-- config diff
+  meta.lastTouchedVersion | 2026.11.7 -> 2026.12.3
+  meta.migrations.skillLibraryToolSplit | None -> True
+  meta.migrations.skillWorkshopPlugin | None -> True
+  plugins.allow | ['brave', 'codex', 'deepseek', 'hungreo-finance', 'lossless-claw', 'me -> ['brave', 'codex', 'deepseek', 'hungreo-finance', 'lossless-claw', 'me
+  wizard.lastRunAt | 2026-11-24T07:44:13.381Z -> 2026-12-06T07:51:47.776Z
+  wizard.lastRunVersion | 2026.11.7 -> 2026.12.3
+-- codeMode/toolSearch keys: 
+-- nano-banana-pro: entry="absent" dirs=workspace/.retired-skills-117/nano-banana-pro 
+-- schema after
+  /state/openclaw.sqlite user_version= 41 tables= 105
+  /agents/main/agent/openclaw-agent.sqlite user_version= 43 tables= 79
+  /lcm.db user_version= 0 tables= 46
+  lcm quick_check ok
+-- sizes
+8.8G	/home/hung/claude-dryrun-123-20261206
+/dev/sda1        96G   84G   12G  88% /
