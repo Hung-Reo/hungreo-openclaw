@@ -1,0 +1,12 @@
+# ISSUE LOG — Bot group không nhận câu gọi "cả 3 bạn" (11/12/2026)
+
+| ID    | Vấn đề                                                  | Nguyên nhân                                                     | Xử lý                                                                                                     | Trạng thái                                                |
+| ----- | ------------------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| W3-01 | Claude VPS im với "cả 3 bạn", "cả ba ơi"                | `mentionPatterns` của group thiếu cụm này                       | Thêm 1 mẫu vào `~claudebot/.claude/channels/telegram-collab/access.json` (`wake_three.py`), không restart | ĐÓNG, UAT 11:36                                           |
+| W3-02 | Hermes im với "cả 3 bạn"                                | `mention_patterns` chỉ có "cả ba", "3 bot"                      | Thêm 1 mẫu vào `~/.hermes/config.yaml` (`hermes_wake.py`), Hưng `/restart` 11:35                          | ĐÓNG, UAT 11:36                                           |
+| W3-03 | Gemini im khi tin có tên bot khác kèm "cả 3 bạn"        | Luật "đang gọi bot khác" thắng vì thiếu cụm này                 | Thêm cùng mẫu vào `access.json` của Gemini trên Mac                                                       | ĐÓNG: kiểm bằng code lọc thật, chưa thử ca này trong nhóm |
+| W3-04 | Hermes tự ngắt/nối lại Telegram ~12 giây khi ghi config | Gateway theo dõi file và nối lại platform, vẫn nạp danh sách cũ | Ghi lesson, lần sau báo trước khi xin GO                                                                  | ĐÃ GHI NHẬN                                               |
+| W3-05 | "cả 2 bạn" không nêu tên: không rõ hai bạn nào          | Bộ lọc chữ không đọc ngữ cảnh                                   | Tạm thời nêu tên bot; làm theo ngữ cảnh cần GO riêng                                                      | MỞ                                                        |
+
+**Backup:** `access.json.bak-20261211-113113-pre-wake-3ban` (Claude), `access.json.bak-20261211-113138-pre-wake-3ban` (Gemini), `config.yaml.bak-20261211-113140-pre-wake-3ban` (Hermes).
+**Rollback:** chép lại bản backup; Hermes cần `/restart`. Test: `wake_three.test.ts` 25/25 PASS.
